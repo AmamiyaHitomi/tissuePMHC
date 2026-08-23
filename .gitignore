@@ -1,0 +1,62 @@
+# Local environments and editor state
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Python caches and test/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Large IEDB source export (download instructions are in data/README.md)
+data/raw/mhc_ligand_full.csv
+data/raw/mhc_ligand_full_single_file.zip
+
+# Generated experiment outputs (never commit these by default)
+results/
+output/
+**/results/
+**/outputs/
+**/checkpoints/
+**/external/
+*.pt
+*.pth
+*.ckpt
+
+# Local secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Local backup made before the repository cleanup
+backup_before_cleanup_*/
+
+# Downloaded third-party runtimes and temporary files
+tools/MiKTeX/
+tools/MiKTeX-data/
+tools/MiKTeX-config/
+tmp/
+*.log
+*.aux
+*.out
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local-only manuscript files
+/paper/
+/archive/paper_versions/
+/archive/review_notes/
+/scripts/make_figure5_human_benchmark.py
+/scripts/make_paper_result_figures.py
+/scripts/render_tissuepmhc_latex_formulas.py
+/extra_occurrence_equal_dataset/aggregate_v7_paper_results.py
+/extra_mouse_occurrence_equal_dataset/aggregate_v7_paper_results.py
