@@ -793,19 +793,19 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--checkpoint-root", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
     )
     parser.add_argument(
         "--branch-predictions", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/branch_predictions.csv.gz",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/branch_predictions.csv.gz",
     )
     parser.add_argument(
         "--shap-observed", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/sample_observed_shap.csv.gz",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/sample_observed_shap.csv.gz",
     )
     parser.add_argument(
         "--output-dir", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_ism",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_ism",
     )
     parser.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     parser.add_argument("--aux-weight", type=float, default=0.0)

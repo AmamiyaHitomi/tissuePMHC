@@ -1031,11 +1031,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--reference-predictions", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/adjusting/results/e29_final_test/all_seed_test_predictions.csv.gz",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/adjusting/results/e29_final_test/all_seed_test_predictions.csv.gz",
     )
     parser.add_argument(
         "--output-dir", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap",
     )
     parser.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     parser.add_argument("--aux-weight", type=float, default=0.0)
@@ -1053,11 +1053,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--reuse-checkpoints", action="store_true")
     parser.add_argument(
         "--checkpoint-root", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
     )
     parser.add_argument(
         "--branch-predictions-reference", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap/branch_predictions.csv.gz",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap/branch_predictions.csv.gz",
     )
     parser.add_argument("--sample-seed", type=int, default=20260805)
     parser.add_argument("--max-tasks", type=int, default=0)

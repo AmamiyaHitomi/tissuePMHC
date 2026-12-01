@@ -177,7 +177,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("results/final_phase/10_tissue_blind_conflict_audit"),
+        default=Path("results/posthoc_analysis/10_tissue_blind_conflict_audit"),
     )
     args = parser.parse_args()
     root = args.root.resolve()

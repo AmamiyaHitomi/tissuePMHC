@@ -58,5 +58,5 @@ Thumbs.db
 /scripts/make_figure5_human_benchmark.py
 /scripts/make_paper_result_figures.py
 /scripts/render_tissuepmhc_latex_formulas.py
-/extra_occurrence_equal_dataset/aggregate_v7_paper_results.py
-/extra_mouse_occurrence_equal_dataset/aggregate_v7_paper_results.py
+/occurrence_equal_dataset/aggregate_v7_paper_results.py
+/mouse_occurrence_equal_dataset/aggregate_v7_paper_results.py

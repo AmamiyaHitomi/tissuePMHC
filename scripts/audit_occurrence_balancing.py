@@ -144,7 +144,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=root / "extra3" / "occurrence_balancing_audit.json",
+        default=root / "extra/3" / "occurrence_balancing_audit.json",
     )
     return parser.parse_args()
 

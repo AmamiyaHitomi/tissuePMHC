@@ -730,15 +730,15 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--checkpoint-root", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap/checkpoints",
     )
     parser.add_argument(
         "--branch-predictions", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/branch_predictions.csv.gz",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_shap_expected_ig/branch_predictions.csv.gz",
     )
     parser.add_argument(
         "--output-dir", type=Path,
-        default=PROJECT_ROOT / "extra_occurrence_equal_dataset/results/e29_tuned_ism_cross_tissue",
+        default=PROJECT_ROOT / "occurrence_equal_dataset/results/e29_tuned_ism_cross_tissue",
     )
     parser.add_argument("--seeds", nargs="+", type=int, default=DEFAULT_SEEDS)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")

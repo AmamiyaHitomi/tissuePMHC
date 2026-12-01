@@ -126,7 +126,7 @@ The audit verifies:
 - exactly 50 fixed-test pairs per retained task.
 
 The committed machine-readable report is
-[`extra3/occurrence_balancing_audit.json`](extra3/occurrence_balancing_audit.json).
+[`extra/3/occurrence_balancing_audit.json`](extra/3/occurrence_balancing_audit.json).
 It passes for both species: every mismatch count is zero, and an
 occurrence-count-only score has task AUROC `0.5000` in the train, test, and
 combined partitions.
@@ -141,17 +141,17 @@ benchmark inputs.
 Preview the planned runs without training:
 
 ```powershell
-python extra_occurrence_equal_dataset/run_v7_remaining_experiments.py --dry-run --device auto
+python occurrence_equal_dataset/run_v7_remaining_experiments.py --dry-run --device auto
 ```
 
 Run or resume the missing experiments:
 
 ```powershell
-python extra_occurrence_equal_dataset/run_v7_remaining_experiments.py --device auto
+python occurrence_equal_dataset/run_v7_remaining_experiments.py --device auto
 ```
 
 See
-[`extra_occurrence_equal_dataset/README.md`](extra_occurrence_equal_dataset/README.md)
+[`occurrence_equal_dataset/README.md`](occurrence_equal_dataset/README.md)
 for the frozen protocol, individual experiment entry points, and output layout.
 
 ### Mouse occurrence-equal experiments
@@ -159,12 +159,12 @@ for the frozen protocol, individual experiment entry points, and output layout.
 Preview and run the Mouse experiments with:
 
 ```powershell
-python extra_mouse_occurrence_equal_dataset/run_v7_remaining_experiments.py --dry-run --device auto
-python extra_mouse_occurrence_equal_dataset/run_v7_remaining_experiments.py --device auto
+python mouse_occurrence_equal_dataset/run_v7_remaining_experiments.py --dry-run --device auto
+python mouse_occurrence_equal_dataset/run_v7_remaining_experiments.py --device auto
 ```
 
 See
-[`extra_mouse_occurrence_equal_dataset/README.md`](extra_mouse_occurrence_equal_dataset/README.md)
+[`mouse_occurrence_equal_dataset/README.md`](mouse_occurrence_equal_dataset/README.md)
 for the Mouse-specific protocol and provenance notes.
 
 Training programs report per-epoch, per-seed, and total runtime information.
@@ -211,13 +211,19 @@ tissuePMHC/
 |-- data/                                  Frozen and processed datasets
 |-- scripts/                               Data, training, evaluation, and plotting tools
 |-- protocols/                             Frozen experiment protocols
-|-- extra_occurrence_equal_dataset/        Human occurrence-equal experiments
-|-- extra_mouse_occurrence_equal_dataset/  Mouse occurrence-equal experiments
-|-- extra3/                                Occurrence audit and related analyses
-|-- final_phase/                           Final statistics and reproducibility audits
-|-- extra1/                                External and generalization research workflows
-|-- extra2/                                Earlier Human and cross-species workflows
-|-- extra_premium/                         Human premium-data experiments
+|-- occurrence_equal_dataset/              Human occurrence-equal experiments
+|-- mouse_occurrence_equal_dataset/        Mouse occurrence-equal experiments
+|-- extra/
+|   |-- 1/                                 External predictors and generalization
+|   |-- 2/                                 Earlier human and cross-species workflows
+|   |-- 3/                                 Occurrence balancing audit
+|   `-- premium/                           Human premium-data experiments
+|-- posthoc_analysis/                      Statistical and reproducibility analyses
+|-- results/posthoc_analysis/              Local outputs of the nine analysis stages
+|-- revisions/                             Local revision reports and methods
+|-- patent/                                Local application and review materials
+|-- software_copyright/                    Local software registration materials
+|-- tissuePMHC_archive/                    Local manuscript versions and research history
 |-- requirements.txt                       Core Python dependencies
 `-- requirements-optional.txt              Optional dependencies
 ```
@@ -271,7 +277,7 @@ not redistributed in this repository.
 ### Legacy final-phase audit
 
 ```powershell
-python final_phase/run_all.py
+python posthoc_analysis/run_all.py
 ```
 
 This non-training workflow consumes existing frozen predictions and performs
@@ -285,8 +291,8 @@ Run the automated tests and a non-training syntax check with:
 
 ```powershell
 python -m pytest
-python -m compileall -q scripts final_phase extra1 extra2 extra_premium `
-  extra_occurrence_equal_dataset extra_mouse_occurrence_equal_dataset
+python -m compileall -q scripts posthoc_analysis extra/1 extra/2 extra/premium `
+  occurrence_equal_dataset mouse_occurrence_equal_dataset
 ```
 
 Before publishing changes, inspect tracked and ignored files:
